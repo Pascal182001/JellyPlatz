@@ -116,6 +116,7 @@ Die DLL liegt danach in `/tmp/jellyplatz/fertig`, ZIP und `manifest.json` für e
 - neben der Suche soll ein Symbol sein für Aktualisieren, mit dem werden alle Bibliotheken auf Neuigkeiten aktualisiert. 
 - Filme laufen zwar random aber das kann man auch deaktivieren und festlegen welche Reihe liniar durchlaufen soll. 
 - plug-in logo soll den Namen beinhalten. 
+- filme im kreis, kein ende, sondern von vorne. 
 
 ## Lizenz und Hinweise
 GPL-3.0, siehe [LICENSE](LICENSE). Data via [MDBList](https://mdblist.com).
