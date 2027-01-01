@@ -53,11 +53,8 @@ JellyPlatz bringt Logo und Farben für ganz Jellyfin mit, auch für das Dashboar
 ## Einstellungen
 Im Dashboard links unter **JellyPlatz**. Sie gelten für alle Benutzer: Reihen und Reihenfolge, bis zu 7 Genres, obere Leiste, Cover je Zeile, Trailer je Bereich, Lautstärke, Zeiten, Filmstart, Bewertungsportale und mehr.
 
-<details><summary>Bild der Einstellseite</summary>
-
 ![Einstellseite](docs/einstellungen.png)
 
-</details>
 
 ## Installieren
 Voraussetzung: Jellyfin 12.4.
