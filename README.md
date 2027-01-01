@@ -108,8 +108,17 @@ Die DLL liegt danach in `/tmp/jellyplatz/fertig`, ZIP und `manifest.json` für e
 | `JellyPlatzController.cs` | Adressen des Add-ons |
 
 ## Geplant
-- Trailer aus dem Internet in der Detailansicht
+- Trailer aus dem Internet in der Detailansicht anstatt lokal 
 - Sparmodus für ältere Fernseher
+- Versionierung soll so aussehen: 12.4 | 0.5
+- Browser Hovern deaktivieren, man muss einmal anklicken. falls bei LG möglich, auch machen. 
+- Bearbeiten -> 3 Pünktchen über alle Cover setzen. 
+- Reihenfolge der Bibliotheken am oberen Rand einstellen. 
+- beim TV kann man auch auf Das Icon oben links drücken um auf Hauptansicht zu kommen. falls nicht möglich, dann ein kleines haus beheben der ersten Bibliothek 
+- im Browser sollen auch alle Filme gezeigt werden ohne blättern. 
+- neben der Suche soll ein Symbol sein für Aktualisieren, mit dem werden alle Bibliotheken auf Neuigkeiten aktualisiert. 
+- Filme laufen zwar random aber das kann man auch deaktivieren und festlegen welche Reihe liniar durchlaufen soll. 
+- plug-in logo soll den Namen beinhalten. 
 
 ## Lizenz und Hinweise
 GPL-3.0, siehe [LICENSE](LICENSE). Data via [MDBList](https://mdblist.com).
