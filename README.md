@@ -7,12 +7,48 @@ JellyPlatz ersetzt Startseite, Favoriten, Bibliotheken und Detailansicht von Jel
 > Stand: V 0.5, in Entwicklung. Für **Jellyfin 12.4**.
 
 ## Was es kann
-- **Startseite:** Reihen für kürzlich Hinzugefügtes, Vorschläge, Genres und „Weiterschauen“, oben Infos und Trailer zum ausgewählten Titel
-- **Bibliotheken:** alle Titel als Raster mit Sortierung, Genre-Filter, „Nur Ungesehene“ und Buchstaben-Sprung, sanftes Scrollen mit vorgeladenen Covern
-- **Trailer:** laufen von selbst, auf der Detailansicht ohne Unterbrechung weiter
-- **Filmstart am Fernseher:** Nach dem Trailer startet der Film klein in der Detailansicht und geht später in Vollbild über; bei Serien die nächste ungesehene Folge
-- **Bewertungen:** IMDb, Rotten Tomatoes, Metacritic, Trakt, TMDb, Letterboxd und mehr (über einen eigenen, kostenlosen MDBList-Schlüssel)
-- **Logo und Farben** von JellyPlatz in ganz Jellyfin
+*Die Bilder zeigen erfundene Filme mit gezeichneten, leicht unscharfen Covern.*
+
+### Startseite
+Reihen für kürzlich Hinzugefügtes, Vorschläge, Genres und „Weiterschauen“. Oben stehen Infos, Bewertungen und der Trailer zum ausgewählten Titel. Drückt niemand etwas, geht es von selbst zum nächsten Film.
+
+![Startseite](docs/startseite.jpg)
+
+Weiter unten folgen die Genres, bis zu 7 in eigener Reihenfolge:
+
+![Genre-Reihen](docs/startseite-genres.jpg)
+
+### Favoriten
+Lieblingsfilme, Lieblingsserien und Lieblingsfolgen in derselben Ansicht.
+
+![Favoriten](docs/favoriten.jpg)
+
+### Bibliotheken
+Alle Titel als Raster mit Sortierung, Genre-Filter, „Nur Ungesehene“ und Buchstaben-Sprung bei A–Z. Häkchen zeigen Gesehenes, Balken den Fortschritt. Die nächsten Cover werden vorgeladen, damit das Scrollen sanft bleibt.
+
+![Bibliothek](docs/bibliothek.jpg)
+
+### Detailansicht
+Der Trailer läuft oben weiter, ohne neu zu starten. Dazu alle Bewertungen auf einen Blick: IMDb, Rotten Tomatoes, Metacritic, Trakt, TMDb, Letterboxd und mehr (über einen eigenen, kostenlosen MDBList-Schlüssel).
+
+![Detailansicht](docs/detailansicht.jpg)
+
+### Filmstart am Fernseher
+Nach dem Trailer startet der Film klein in der Detailansicht und geht nach einer einstellbaren Zeit ohne Unterbrechung in Vollbild über. „Zurück“ beendet ihn, „Abspielen“ geht sofort ins Vollbild.
+
+![Filmstart](docs/filmstart.jpg)
+
+Bei Serien läuft die angefangene oder die nächste ungesehene Folge:
+
+![Serie](docs/serie.jpg)
+
+### Im Browser
+Dieselbe Oberfläche am Computer, mit Maus und Tastatur. Auf Handy und Tablet bleibt die normale Ansicht von Jellyfin.
+
+![Browser](docs/browser.jpg)
+
+### Logo und Farben
+JellyPlatz bringt Logo und Farben für ganz Jellyfin mit, auch für das Dashboard.
 
 ## Einstellungen
 Im Dashboard links unter **JellyPlatz**. Sie gelten für alle Benutzer: Reihen und Reihenfolge, bis zu 7 Genres, obere Leiste, Cover je Zeile, Trailer je Bereich, Lautstärke, Zeiten, Filmstart, Bewertungsportale und mehr.
