@@ -1,0 +1,214 @@
+/* Netflix-artige TV-Startseite und Detailseite für Jellyfin 12.4 (webOS 5.6 = Chromium 68: kein gap/inset/aspect-ratio/clamp) */
+
+/* ---- Grundfläche: eigene Ebene, originale Startseite ausgeblendet ---- */
+#nf-root{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:900;color:#fff;overflow:hidden;font-size:1.1vw;line-height:1.4}
+html.nf-on .homePage .tabContent,html.nf-det .homePage .tabContent{display:none!important}
+/* Kopfzeile: nur Suche und Benutzermenü behalten */
+html.nf-on .skinHeader{background:transparent!important;box-shadow:none!important;z-index:901}
+/* TV: Jellyfin zeigt dort keine Navigation, die obere Leiste baut das Skript selbst; Jellyfins Kopfzeile lässt Mausklicks durch */
+html.layout-tv.nf-on .skinHeader,html.layout-tv.nf-on .MuiAppBar-root{pointer-events:none}
+html.layout-tv.nf-on .skinHeader button,html.layout-tv.nf-on .MuiAppBar-root button{pointer-events:auto}
+html.nf-on .headerTabs,html.nf-on .headerCastButton,html.nf-on .headerSyncButton,html.nf-on .headerAudioPlayerButton,
+html.nf-on .pageTitle,html.nf-on .headerHomeButton,html.nf-on .headerBackButton,html.nf-on .dashboardDocument{display:none!important}
+
+/* ---- Feste Bühne für Bild+Trailer; liegt auf der Startseite direkt unter #nf-root, auf der Detailseite unter dem Inhalt ---- */
+#nf-layer{display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:#000;overflow:hidden;pointer-events:none}
+#nf-layer.nf-m-home{display:block;z-index:899}
+#nf-layer.nf-m-det{display:block;z-index:0}
+.nf-stage{position:absolute;top:0;left:32vw;width:68vw;height:58vh;overflow:hidden}
+.nf-m-det .nf-stage{left:0;width:100vw;height:50vh;transition:opacity .25s}
+.nf-m-det.nf-away .nf-stage{opacity:0}
+.nf-vbox{position:absolute;top:0;left:0;width:100%;height:100%}
+.nf-bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.nf-bg.on{opacity:1}
+.nf-m-det .nf-bg{top:-20vh;height:56.25vw}
+.nf-m-det .nf-stage.playing .nf-bg{opacity:0;transition:opacity .5s .5s}
+/* 16:9-Box größer als der Ausschnitt: schneidet eingebrannte Kinobalken ab, ohne object-fit/transform auf dem Video */
+.nf-vbox video{position:absolute;width:88vw;height:49.5vw;left:-10vw;top:calc(29vh - 24.75vw);opacity:0;transition:opacity .5s}
+.nf-vbox video.on{opacity:1}
+/* Detailseite: volle Breite, etwas oberhalb der Mitte beschnitten (dort sind meist die Gesichter) */
+.nf-m-det .nf-vbox video{left:0;top:-20vh;width:100vw;height:56.25vw}
+/* Film nach dem Trailer (nur TV): Jellyfins Player liegt hinter der Bühne, an derselben Stelle wie der Trailer.
+   Größe bleibt immer gleich (voll), beim Übergang in Vollbild rückt er nur nach unten und alles andere blendet aus */
+html.nf-mini .videoPlayerContainer{z-index:0!important;top:-20vh!important;bottom:20vh!important;transition:top .7s ease-in-out,bottom .7s ease-in-out}
+html.nf-mini #nf-layer{background:transparent}
+html.nf-mini #nf-layer:after{content:"";position:absolute;left:0;top:50vh;width:100%;height:50vh;background:#000;transition:opacity .5s}
+html.nf-mini-on .nf-m-det .nf-bg{opacity:0}
+html.nf-mini .nowPlayingBar{display:none!important}
+html.nf-mini.nf-mini-away .videoPlayerContainer{opacity:0}
+html.nf-mini .itemDetailPage,html.nf-mini .skinHeader,html.nf-mini .nf-stage{transition:opacity .5s}
+html.nf-mini-full .videoPlayerContainer{top:0!important;bottom:0!important}
+html.nf-mini-full .itemDetailPage,html.nf-mini-full #nf-layer:after,html.nf-mini-full .nf-m-det .nf-stage,html.nf-mini-full .nf-mini-hint{opacity:0}
+.nf-mini-hint{position:fixed;right:4vw;top:42vh;z-index:3;padding:.5vw 1vw;border-radius:.35vw;background:rgba(0,0,0,.65);color:#fff;font-size:1.1vw;transition:opacity .3s}
+html.nf-mini-away .nf-mini-hint{opacity:0}
+/* Verläufe: links/unten für die Startseite, oben/unten für die Detailseite */
+.nf-shade-l{position:absolute;top:0;left:0;width:55%;height:100%;background:linear-gradient(90deg,#000 0,rgba(0,0,0,.85) 30%,rgba(0,0,0,0) 100%)}
+.nf-shade-b{position:absolute;left:0;bottom:0;width:100%;height:45%;background:linear-gradient(0deg,#000 0,rgba(0,0,0,.7) 40%,rgba(0,0,0,0) 100%)}
+.nf-dshade{display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 45%,rgba(0,0,0,.75) 78%,#000 100%)}
+.nf-m-det .nf-shade-l,.nf-m-det .nf-shade-b{display:none}
+.nf-m-det .nf-dshade{display:block}
+/* ---- Texte oben links (Startseite) ---- */
+.nf-info{position:absolute;left:4vw;top:8vh;width:48vw;height:32vh;overflow:hidden;text-align:left}
+.nf-logo{display:block;max-width:26vw;max-height:12vh;margin-bottom:1.4vh}
+.nf-title{max-width:36vw;font-size:2.8vw;font-weight:800;margin:0 0 1.5vh;line-height:1.15;max-height:2.3em;overflow:hidden}
+.nf-meta{font-size:1.15vw;color:#bbb;margin-bottom:.9vh}
+.nf-hs{display:flex;margin-bottom:1.1vh;font-size:1vw;line-height:1.5vw;color:#ddd;white-space:nowrap}
+.nf-hs span{margin-right:1.1vw}
+.nf-hs .nf-l{font-size:1.15vw}
+.nf-meta span{margin-right:1.1vw}
+.nf-meta .nf-fsk{border:1px solid #888;padding:0 .4vw;border-radius:2px;color:#ddd}
+.nf-text{max-width:36vw;font-size:1.15vw;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ---- Reihen (untere 59 %, liegen über dem unteren Teil des Trailers) ---- */
+.nf-rows{position:absolute;left:0;top:41vh;width:100vw;height:59vh;overflow:hidden}
+/* obere Leiste: Logo, Favoriten, alle Bibliotheken (rechts bleibt Platz für Jellyfins Suche und Benutzermenü) */
+.nf-top{position:absolute;left:3vw;top:2.2vh;width:72vw;height:5.4vh;display:flex;align-items:center;white-space:nowrap}
+.nf-brand{flex:0 0 11vw;width:11vw;height:4.6vh;margin:0 1.2vw 0 0!important;padding:0!important;background-repeat:no-repeat!important;background-position:0 50%!important;background-size:contain!important}
+.nf-lib{flex:0 0 auto;display:flex;align-items:center;height:4.6vh;margin:0 .3vw 0 0;padding:0 .9vw;border:0;border-radius:.4vw;background:transparent;color:#fff;font-family:inherit;font-size:.84vw;font-weight:500;line-height:1;cursor:pointer;outline:none}
+.nf-lib .nf-ico{width:1.5vw;height:1.5vw;margin-right:.4vw;flex:0 0 auto}
+.nf-lib[data-here]{box-shadow:inset 0 -.3vh 0 #ff6a1a}
+.nf-lib:focus{background:#fff;color:#000}
+.nf-track{transition:transform .25s ease-out}
+.nf-row{height:calc(6vh + 14.9vw);overflow:hidden}
+.nf-row h2{margin:0;padding:1vh 4vw;font-size:1.35vw;font-weight:700;height:5vh;box-sizing:border-box;text-align:left}
+.nf-strip{position:relative;height:14.9vw;transition:transform .25s ease-out}
+/* eigene Grafikebene nur für die Reihe mit dem Cursor */
+.nf-act .nf-strip{will-change:transform}
+.nf-strip .nf-card{position:absolute;top:1vh;margin:0}
+.nf-card{position:relative;flex:0 0 8.64vw;width:8.64vw;height:12.96vw;margin:0 .7vw 0 0;padding:0;border:0;border-radius:.35vw;background:#1b1b1b center/cover no-repeat;color:#fff;cursor:pointer;outline:none;transition:transform .15s}
+.nf-card b{position:absolute;left:0;bottom:0;width:100%;box-sizing:border-box;padding:1.2vw .6vw .4vw;font-size:.9vw;font-weight:600;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));border-radius:0 0 .35vw .35vw}
+.nf-card>i{position:absolute;left:0;bottom:0;height:.3vw;background:#ff6a1a}
+/* Fokus: weiße Umrandung */
+.nf-card:focus{transform:scale(1.08);box-shadow:0 0 0 .28vw #fff;z-index:2}
+
+/* ==== Detailseite (nur wenn das Script html.nf-det setzt) ====
+   Ebenen: Bühne #nf-layer 0, Seite 1, darin Cover/Logo/Knöpfe/Text 2, Kopfzeile darüber (Jellyfin) */
+html.nf-det .backgroundContainer,html.nf-det .backdropContainer{display:none!important}
+html.nf-det,html.nf-det body{background:#000!important}
+/* Kopfzeile schwebt über der Bühne und scrollt mit weg */
+html.nf-det .skinHeader{position:absolute!important;top:0;left:0;width:100%;z-index:5;background:transparent!important;box-shadow:none!important}
+html.nf-det .headerTabs,html.nf-det .pageTitle,html.nf-det .headerCastButton,html.nf-det .headerSyncButton{display:none!important}
+html.nf-det .itemDetailPage{position:relative;z-index:1;padding-top:0!important;background:transparent!important;color:#fff}
+
+/* ---- 1. Bühne: #nf-layer (oben); der Inhalt blendet darüber ein ---- */
+html.nf-det .detailLogo,html.nf-det .detailPageWrapperContainer{animation:nf-in .45s ease-out}
+@keyframes nf-in{from{opacity:0}to{opacity:1}}
+.nf-dshade{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 45%,rgba(0,0,0,.75) 78%,#000 100%)}
+
+/* ---- 2. Cover links, in die Bühne hineingezogen ---- */
+html.nf-det .itemDetailPage .detailImageContainer.hide-mobile{position:absolute;left:4vw;top:24vh;width:19vw;z-index:2}
+html.nf-det .itemDetailPage .detailImageContainer.hide-mobile .card{position:static;width:100%!important;margin:0;padding:0;top:auto;left:auto}
+html.nf-det .itemDetailPage .detailImageContainer.hide-mobile .cardBox{margin:0;border:.15vw solid rgba(255,255,255,.85);border-radius:.5vw;overflow:hidden;box-shadow:0 1vw 3vw rgba(0,0,0,.8)}
+
+/* ---- 3. Rechte Spalte ---- */
+html.nf-det .detailPageWrapperContainer{position:static;padding:35vh 0 0!important}
+html.nf-det .detailPagePrimaryContainer{position:static!important;background:none!important}
+html.nf-det .detailRibbon,html.nf-det .detailPagePrimaryContent,html.nf-det .detailPageSecondaryContainer{position:relative;z-index:2;margin:0;background:none!important;padding-left:26vw!important;padding-right:4vw!important}
+html.nf-det .detailRibbon{height:auto!important;padding-top:0!important}
+html.nf-det .detailPagePrimaryContent{padding-top:0!important}
+html.nf-det .detailPageSecondaryContainer{padding-top:1vh!important;padding-right:0!important}
+/* ClearLogo, sonst großer Titel */
+html.nf-det .detailLogo{display:none!important}
+html.nf-det.nf-det-logo .detailLogo{display:block!important;position:absolute!important;left:26vw!important;right:auto!important;top:32vh!important;width:30vw!important;height:13vh!important;z-index:2;background-size:contain!important;background-position:left bottom!important;background-repeat:no-repeat!important;filter:drop-shadow(0 0 .08vw #fff) drop-shadow(0 0 .1vw rgba(255,255,255,.8))}
+html.nf-det.nf-det-logo .infoWrapper{padding-top:12vh}
+html.nf-det.nf-det-logo:not(.nf-det-sub) .nameContainer{display:none!important}
+html.nf-det .nameContainer{padding-top:1vh}
+html.nf-det .itemName{font-size:3vw;font-weight:800;line-height:1.15;margin:0}
+html.nf-det.nf-det-sub .itemName{font-size:1.9vw}
+html.nf-det .itemName.originalTitle{font-size:1.2vw;font-weight:400;color:#aaa;margin:.3vh 0}
+html.nf-det .itemMiscInfo{font-size:1.2vw;margin:0 0 1vh!important;color:#ddd}
+/* Knöpfe: Hauptknöpfe mit Beschriftung (aus dem Tooltip), Fokus deutlich weiß */
+html.nf-det .mainDetailButtons{margin:1.5vh 0 2vh!important;flex-wrap:wrap}
+html.nf-det .mainDetailButtons .detailButton{display:flex;flex-direction:row;align-items:center;justify-content:center;height:3.1vw;min-width:3.1vw;margin:0 .8vw 0 0!important;padding:0 .8vw!important;border-radius:.35vw;background:rgba(60,60,60,.85)!important;color:#fff!important;font-size:1.15vw;box-sizing:border-box;transform:none!important;transition:none}
+html.nf-det .mainDetailButtons .detailButton.hide{display:none!important}
+html.nf-det .mainDetailButtons .detailButton-icon{font-size:1.7vw}
+html.nf-det .btnPlay:after,html.nf-det .btnReplay:after,html.nf-det .btnPlayTrailer:after{content:attr(title);margin-left:.5vw;font-weight:700;white-space:nowrap}
+html.nf-det .btnPlaystate:after{content:"Gesehen";margin-left:.5vw}
+html.nf-det .btnUserRating:after{content:"Favorit";margin-left:.5vw}
+html.nf-det .mainDetailButtons .detailButton:focus{background:#fff!important;color:#000!important;box-shadow:0 0 0 .25vw #ff6a1a}
+/* Text und Reihen: Video-/Ton-/Untertitelauswahl über der Beschreibung */
+html.nf-det .detailPagePrimaryContent>.detailSection{display:flex;flex-direction:column}
+html.nf-det .detailPagePrimaryContent>.detailSection>*{order:3}
+html.nf-det .detailPagePrimaryContent .detailSectionContent{order:2}
+html.nf-det .detailPagePrimaryContent .trackSelections{order:1;margin:0 0 1vh}
+/* aktive Zeile der Video-/Ton-/Untertitelauswahl, auch bei nur einer Möglichkeit */
+html.nf-det .trackSelections .selectContainer{outline:none}
+html.nf-det .trackSelections .selectContainer:focus,html.nf-det .trackSelections select:focus{box-shadow:0 0 0 .2vw #fff;border-radius:.2vw}
+html.nf-det .overview-expand:focus{box-shadow:0 0 0 .2vw #fff;border-radius:.2vw}
+/* Platz links, damit die vergrößerte erste Kachel nicht angeschnitten wird */
+html.nf-det .detailPageSecondaryContainer .emby-scroller{padding-left:1vw!important;margin-left:-1vw}
+html.nf-det .detailSectionContent .overview{font-size:1.2vw;line-height:1.45;max-width:58vw;margin:.5vh 0 1vh}
+html.nf-det .overview-controls{margin:-1vh 0 0!important;max-width:58vw}
+html.nf-det .tagline{font-size:1.2vw;margin:.5vh 0;color:#bbb}
+html.nf-det .itemGenres{margin:0 0 .5vh;color:#aaa}
+/* Regie, Autor, Studios, Tags und Web-Links ausblenden: sonst rutschen die Schauspieler weit nach unten */
+html.nf-det .itemDetailsGroup,html.nf-det .itemTags,html.nf-det .itemExternalLinks{display:none!important}
+html.nf-det .detailVerticalSection{margin-bottom:3vh}
+/* Besetzung und Ähnliches: Kacheln 35 % kleiner als Jellyfins Standard (Bildbreite 276 -> 179 px bei 1080p) */
+html.nf-det #castCollapsible .card,html.nf-det #guestCastCollapsible .card,html.nf-det #similarCollapsible .card{width:10.6vw!important}
+html.nf-det #castCollapsible .cardText,html.nf-det #guestCastCollapsible .cardText,html.nf-det #similarCollapsible .cardText{font-size:.95vw}
+
+/* Akzentfarbe #ff6a1a für Jellyfin selbst: farben.css (gilt auch im Dashboard) */
+html.layout-tv .nf-info{top:11vh;height:29vh}
+
+/* ==== Bibliotheksseite: oben links kompakt Infos, rechts der Trailer bis hinunter zu den Covern; darunter alle Titel ====
+   Cover 35 % kleiner als auf Jellyfins Bibliotheksseite: TV 9 statt 6, Browser 14 statt 9 nebeneinander. Maße passend zu buildLib() */
+html.nf-onlib .libraryPage:not(.itemDetailPage){display:none!important}
+#nf-layer.nf-m-lib{display:block;z-index:899}
+/* wie auf der Startseite: Video größer als der Ausschnitt (schneidet Kinobalken ab), links und unten weich ins Schwarze */
+.nf-m-lib .nf-stage{left:52vw;width:48vw;height:31.5vh}
+.nf-m-lib .nf-vbox video{left:-1vw;top:calc(15.75vh - 14.06vw);width:50vw;height:28.125vw}
+html .nf-islib .nf-info{top:8.6vh;width:88vw;height:15.4vh}
+.nf-islib .nf-logo{max-width:20vw;max-height:5.4vh;margin-bottom:.8vh}
+.nf-islib .nf-title,.nf-islib .nf-text{max-width:50vw}
+/* Bewertungen neben der Laufzeit, dürfen über den Trailer laufen */
+.nf-islib .nf-meta{display:flex;align-items:center;white-space:nowrap;text-shadow:0 0 .3vw #000,0 0 .6vw #000}
+.nf-islib .nf-meta .nf-hs{margin:0}
+.nf-islib .nf-title{font-size:1.9vw;margin:0 0 .5vh;white-space:nowrap;text-overflow:ellipsis;max-height:none}
+.nf-islib .nf-meta{font-size:1vw;margin-bottom:.4vh}
+.nf-islib .nf-text{font-size:1vw;-webkit-line-clamp:2}
+.nf-ctls{position:absolute;left:4vw;top:25.4vh;height:4vh;display:flex;align-items:center;white-space:nowrap}
+.nf-ctl{height:3.8vh;margin:0 .6vw 0 0;padding:0 1vw;border:0;border-radius:1.9vh;background:rgba(70,70,70,.75);color:#ddd;font-family:inherit;font-size:.9vw;font-weight:600;line-height:3.8vh;cursor:pointer;outline:none}
+.nf-ctl[data-on],.nf-mi[data-on]{color:#ff6a1a}
+.nf-ctl:focus,.nf-mi:focus,.nf-letter:focus{background:#fff;color:#000}
+.nf-count{margin-left:.6vw;font-size:.9vw;color:#999}
+.nf-menu{position:absolute;top:30vh;max-height:60vh;min-width:16vw;overflow-y:auto;z-index:5;padding:.6vh 0;border-radius:.4vw;background:#222;box-shadow:0 .5vw 2vw rgba(0,0,0,.8)}
+.nf-mi{display:block;width:100%;height:4.4vh;padding:0 1.2vw;border:0;background:transparent;color:#ddd;font-family:inherit;font-size:1vw;line-height:4.4vh;text-align:left;cursor:pointer;outline:none}
+.nf-grid{position:absolute;left:0;top:30.5vh;width:95vw;height:69.5vh;overflow:hidden}
+.nf-gtrack{position:absolute;left:4vw;top:1.4vh;width:90vw;will-change:transform}
+.nf-line{position:absolute;left:0;display:flex}
+.nf-line .nf-card{flex:0 0 9.2vw;width:9.2vw;height:13.8vw;margin:0 .7vw 0 0}
+.nf-wide .nf-line .nf-card{flex:0 0 5.85vw;width:5.85vw;height:8.78vw;margin:0 .5vw 0 0}
+/* beim Scrollen wandert nur der Rahmen; größer wird die Kachel erst, wenn das Raster steht (nf-rest) */
+.nf-line .nf-card{transition:none}
+.nf-line .nf-card:focus{transform:none;box-shadow:0 0 0 .22vw #fff}
+.nf-rest .nf-line .nf-card{transition:transform .15s}
+.nf-rest .nf-line .nf-card:focus{transform:scale(1.08)}
+.nf-line .nf-card u{position:absolute;right:.3vw;top:.3vw;width:1.2vw;height:1.2vw;border-radius:50%;background:#ff6a1a;color:#000;font-weight:700;font-size:.8vw;line-height:1.2vw;text-align:center;text-decoration:none}
+.nf-rate{position:absolute;left:0;top:100%;width:100%;margin-top:.3vw;font-size:.8vw;font-style:normal;font-weight:500;line-height:1vw;color:#bbb;text-align:left;white-space:nowrap}
+/* Browser, 14 nebeneinander: IMDb oben, Rotten Tomatoes darunter */
+.nf-wide .nf-line .nf-rate{font-size:.62vw;line-height:.85vw;margin-top:.2vw}
+.nf-wide .nf-line .nf-rate span:first-child{display:block}
+.nf-wide .nf-line .nf-rate span:first-child+span{margin-left:0}
+.nf-rate span+span{margin-left:.55em}
+.nf-row .nf-rate{font-size:.76vw}
+.nf-row .nf-rate span+span{margin-left:.4em}
+/* Logos aus dem Ordner Logos/, eingebettet, damit nichts nachgeladen wird */
+.nf-l{display:inline-block;width:1.2em;height:1.2em;margin-right:.28em;vertical-align:-.24em;background:center/contain no-repeat}
+.nf-l-popcorn{width:.95em}
+.nf-l-tmdb{width:1.67em}
+.nf-l-imdb{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGFyaWEtbGFiZWw9IklNRGIiIHJvbGU9ImltZyIgdmlld0JveD0iMCAwIDUxMiA1MTIiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTUlIiBmaWxsPSIjZjVjNTE4Ii8+PHBhdGggZD0iTTEwNCAzMjhWMTg0SDY0djE0NHpNMTg5IDE4NGwtOSA2Ny01LTM2LTUtMzFoLTUwdjE0NGgzNHYtOTVsMTQgOTVoMjVsMTMtOTd2OTdoMzRWMTg0ek0yNTYgMzI4VjE4NGg2MmMxNSAwIDI2IDExIDI2IDI1djk0YzAgMTQtMTEgMjUtMjYgMjV6bTQ3LTExOGwtOS0xdjk0YzUgMCA5LTEgMTAtMyAyLTIgMi04IDItMTh2LTU2LTEybC0zLTR6TTQxOSAyMjBoM2MxNCAwIDI2IDExIDI2IDI1djU4YzAgMTQtMTIgMjUtMjYgMjVoLTNjLTggMC0xNi00LTIxLTExbC0yIDloLTM2VjE4NGgzOHY0NmM1LTYgMTMtMTAgMjEtMTB6bS04IDcwdi0zNGwtMS0xMWMtMS0yLTQtMy02LTNzLTUgMS02IDN2NTdjMSAyIDQgMyA2IDNzNi0xIDYtM2wxLTEyeiIvPjwvc3ZnPg==")}
+.nf-l-tomato{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMzk1LjUgMTAzLjRxMS41IDIuMjUgMi40IDQuNWMtNDEuNy0xNi40LTEwNS4zIDM5LjUtMTU4LjkgOC45IDAgNTcuMi00OCA2My4zLTc1LjcgNjUgNy45LTE5IDIxLjMtMzggNS42LTU3LTI1LjcgMjcuNi00Ny40IDM4LjItMTAzLjMgMjQuMi05OC44IDEwMy44LTQ1LjMgMjI2LjctMTUuNyAyNjcuNCAxMzQuMSAxNTkuNiAzNTMgOTYuNCA0MjUuNi0yMi41IDE3LjctMzAuNSA4Mi45LTE5NS45LTgwLTI5MC41IiBzdHlsZT0iZmlsbDojZjkzMjA4Ii8+PHBhdGggZD0iTTE0NS4xIDIwLjEgMTc5LjIgMGwyNS43IDU4LjljMTQuNC0yNC4xIDUyLjUtNjIuMSA5NC45LTE3LjgtMTggNC44LTI4LjYgMTQuNy0yOS40IDMyLjJDMzI4IDU3LjQgMzg5LjYgODUuNSAzOTggMTA3LjljLTQxLjctMTYuNC0xMDUuMyAzOS41LTE1OC45IDguOSAwIDU3LjItNDggNjMuMy03NS43IDY1IDcuOS0xOSAyMS4zLTM4IDUuNi01Ny0yOSAzMS4xLTUyLjggNDAuNi0xMjYuMiAxNy44IDE4LjUtNi40IDU2LjUtNDMuMyA5My00My41LTI1LjktOS40LTQ2LjgtOC02Ny44LTUuNiAxMS4xLTE1LjEgNDYuMi01Ny44IDEwOC45LTMyLjJ6IiBzdHlsZT0iZmlsbDojMDI5MDJlIi8+PC9zdmc+")}
+.nf-l-popcorn{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDYuMjUiIGhlaWdodD0iMTQwIiB2aWV3Qm94PSIwIDAgMTA2LjI1IDE0MCI+PHBhdGggZmlsbD0iI2ZhMzEwNiIgZD0iTTIuNzI3IDM5LjUzN2MtLjQ3MS0yMS45ODEgMTAwLjg4LTI1LjA4OSAxMDAuODgtLjQyTDkyLjkxIDExNy41NmMtNy42MDUgMjYuODYtNzIuMDY0IDI3LjAwNy03OS4wNy4yMXoiLz48ZyBmaWxsPSIjZmZmIj48cGF0aCBkPSJNOC44MDkgNTEuOTExbDkuMDE4IDY2LjYzOWMzLjQ3MiA0LjUxNSA4LjQ5OCA3LjM4NCA5LjY0OCA4LjAyMmwtNi45MjEtNjguNTc2Yy0zLjQ5OC0xLjQxLTkuODgxLTQuNTc5LTExLjc0NS02LjA4M3pNMjguNjI5IDU5Ljc3Nmw1LjQ1MyA2OC44OThjNC45MjYgMi42NTIgMTEuMDQgMy4zOTEgMTUuNzMgMy41NjZsLTEuMjU4LTcwLjM2NmMtMy40MTQtLjAyNC0xMy44Mi0uNjQyLTE5LjkyNS0yLjA5OHpNOTcuNjMyIDUyLjEyMWwtOS4wMTkgNjYuNjQzYy0zLjQ3MiA0LjUxNS04LjQ5OCA3LjM4NC05LjY0NyA4LjAyMmw2LjkyLTY4LjU4M2MzLjUtMS40MSA5Ljg4Mi00LjU3OSAxMS43NDYtNi4wODJ6TTc3LjgxMiA1OS45ODZsLTUuNDUzIDY4Ljg5OGMtNC45MjYgMi42NTItMTEuMDQgMy4zOTEtMTUuNzMgMy41NjZsMS4yNTgtNzAuMzY2YzMuNDE0LS4wMjQgMTMuODItLjY0MiAxOS45MjUtMi4wOTh6Ii8+PC9nPjxnIGZpbGw9IiNmZmQ2MDAiPjxjaXJjbGUgY3g9IjEzLjIxMyIgY3k9IjMxLjI1MiIgcj0iNi44MTYiLz48Y2lyY2xlIGN4PSIyMi4wMjIiIGN5PSIyNy42ODciIHI9IjYuNjA3Ii8+PGNpcmNsZSBjeD0iMzAuMzU5IiBjeT0iMTkuNzY5IiByPSI1LjkyNSIvPjxjaXJjbGUgY3g9IjM0Ljk3MyIgY3k9IjE1LjE1NSIgcj0iNi4wMyIvPjxjaXJjbGUgY3g9IjQ1LjA5MyIgY3k9IjE3LjA5NSIgcj0iNC45MjkiLz48Y2lyY2xlIGN4PSI1MS4xMjMiIGN5PSI5LjU5NyIgcj0iNi4yNCIvPjxjaXJjbGUgY3g9IjYxLjE5IiBjeT0iOS4zODciIHI9IjYuNTU0Ii8+PGNpcmNsZSBjeD0iNjcuOTU0IiBjeT0iMTMuNjM1IiByPSI0LjkyOSIvPjxjaXJjbGUgY3g9Ijc2LjA4MSIgY3k9IjE3LjY3MiIgcj0iNS45MjUiLz48Y2lyY2xlIGN4PSI3OC45MTMiIGN5PSIyMi43MDYiIHI9IjQuMzUyIi8+PGNpcmNsZSBjeD0iODMuNDc1IiBjeT0iMjYuMzI0IiByPSI1LjI0MyIvPjxjaXJjbGUgY3g9Ijg4LjE5NCIgY3k9IjM0LjM5OCIgcj0iNS43NjgiLz48cGF0aCBkPSJNODcuMzU1IDM1LjQ0N2M1Ljc5IDIuNzk5IDEuMzUyLTIuMjEzIDEwLjY5NiAyLjA5Ny05LjU3NCAxNS4zMzgtNzQuNzc0IDE2Ljg5Mi05MC4yOTEuNTI1bC0uMjEtMy45ODVMMzguNTkgMTYuOTlsMjIuODYzLTYuNjA2IDE1LjUyIDkuOTYyeiIvPjwvZz48L3N2Zz4=")}
+.nf-l-metacritic{background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAyIiBoZWlnaHQ9IjIwMiIgdmlld0JveD0iMCAwIDIwMiAyMDIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgc3Ryb2tlLXdpZHRoPSIuMDQiPjxwYXRoIGQ9Ik0xODUuODkgOTguNDVhODcuNDUgODcuNDUgMCAxIDEgMC0uMTA1Ii8+PHBhdGggZD0ibTg3LjA0NSAxNjUuNjg1IDE3LjA1LTE3LjA1TDcxLjI2IDExNS44Yy0xLjM4LTEuMzgtMi44OC0zLjExLTMuNjg1LTUuMDctMS44NDUtMy45MTUtMi42NS0xMC4wMiAxLjg0NS0xNC41MTUgNS41My01LjUzIDEyLjktMy4yMjUgMjAuMDQ1IDMuOTJMMTIxLjAzIDEzMS43bDE3LjA1LTE3LjA1LTMyLjk1LTMyLjk1Yy0xLjM4LTEuMzgtMi45OTUtMy40NTUtMy44LTUuMTg1LTIuMTktNC40OS0yLjA3NS0xMC4xMzUgMS45Ni0xNC4xNyA1LjY0NS01LjY0NSAxMy4wMTUtMy41NyAyMS4yIDQuNjFMMTU1LjEzIDk3LjZsMTcuMDUtMTcuMDVMMTM5IDQ3LjM3Yy0xNi44Mi0xNi44Mi0zMi42LTE2LjI0NS00My40My01LjQxNS00LjE1IDQuMTUtNi42ODUgOC41MjUtNy45NSAxMy40OGEzMy41IDMzLjUgMCAwIDAtLjQ2IDE0LjA1bC0uMjMuMjM1Yy04LjMtMy40NTUtMTcuNzQ1LTEuMzg1LTI1IDUuODc1LTkuNjggOS42NzUtOS4zMyAxOS45My04LjE4IDI1LjkybC0uMzUuMzUtOC40MDUtNi44LTE0Ljc1IDE0Ljc0NWM1LjE4NSA0LjcyNSAxMS40MSAxMC40ODUgMTguNDM1IDE3LjUxeiIgZmlsbD0iI2YyZjJmMiIvPjxwYXRoIGQ9Ik0xMDAuOTEgMUExMDAgMTAwIDAgMSAwIDIwMSAxMDF2LS4xMkExMDAgMTAwIDAgMCAwIDEwMC45MSAxbS0uNDU1IDIxLjM3YTc4LjMyNSA3OC4zMjUgMCAwIDEgNzguMzk1IDc4LjIzNXYuMDlhNzguMzI1IDc4LjMyNSAwIDEgMS03OC40LTc4LjMyNXoiIGZpbGw9IiNmZmJkM2YiLz48L2c+PC9zdmc+")}
+.nf-l-trakt{background-image:url("data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDQ4IDQ4Ij4gPGRlZnM+IDxzdHlsZT4gLmNscy0xIHsgZmlsbDogdXJsKCNyYWRpYWwtZ3JhZGllbnQpOyB9IC5jbHMtMiB7IGZpbGw6ICNmZmY7IH0gPC9zdHlsZT4gPHJhZGlhbEdyYWRpZW50IGlkPSJyYWRpYWwtZ3JhZGllbnQiIGN4PSI0OC40NiIgY3k9Ii0uOTUiIGZ4PSI0OC40NiIgZnk9Ii0uOTUiIHI9IjY0Ljg0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+IDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzlmNDJjNiIvPiA8c3RvcCBvZmZzZXQ9Ii4yNyIgc3RvcC1jb2xvcj0iI2EwNDFjMyIvPiA8c3RvcCBvZmZzZXQ9Ii40MiIgc3RvcC1jb2xvcj0iI2E0M2ViYiIvPiA8c3RvcCBvZmZzZXQ9Ii41MyIgc3RvcC1jb2xvcj0iI2FhMzlhZCIvPiA8c3RvcCBvZmZzZXQ9Ii42NCIgc3RvcC1jb2xvcj0iI2I0MzM5YSIvPiA8c3RvcCBvZmZzZXQ9Ii43MyIgc3RvcC1jb2xvcj0iI2MwMmI4MSIvPiA8c3RvcCBvZmZzZXQ9Ii44MiIgc3RvcC1jb2xvcj0iI2NmMjA2MSIvPiA8c3RvcCBvZmZzZXQ9Ii45IiBzdG9wLWNvbG9yPSIjZTExNDNjIi8+IDxzdG9wIG9mZnNldD0iLjk3IiBzdG9wLWNvbG9yPSIjZjUwNjEzIi8+IDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0icmVkIi8+IDwvcmFkaWFsR3JhZGllbnQ+IDwvZGVmcz4gPGcgaWQ9Il94MkRfLXByb2R1Y3Rpb24iPiA8ZyBpZD0ibG9nb21hcmsuc3F1YXJlLmdyYWRpZW50Ij4gPHBhdGggaWQ9ImJhY2tncm91bmQiIGNsYXNzPSJjbHMtMSIgZD0iTTQ4LDExLjI2djI1LjQ3YzAsNi4yMi01LjA1LDExLjI3LTExLjI3LDExLjI3SDExLjI2Yy02LjIyLDAtMTEuMjYtNS4wNS0xMS4yNi0xMS4yN1YxMS4yNkMwLDUuMDQsNS4wNCwwLDExLjI2LDBoMjUuNDdjMy4zMiwwLDYuMywxLjQzLDguMzcsMy43Mi40Ny41Mi44OSwxLjA4LDEuMjUsMS42OC4xOC4yOS4zNC41OS41Ljg5LjMzLjY4LjYsMS4zOS43OSwyLjE0LjEuMzcuMTguNzYuMjMsMS4xNS4wOS41NC4xMywxLjExLjEzLDEuNjhaIi8+IDxnIGlkPSJjaGVja2JveCI+IDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTEzLjYyLDE3Ljk3bDcuOTIsNy45MiwxLjQ3LTEuNDctNy45Mi03LjkyLTEuNDcsMS40N1pNMjguMDEsMzIuMzdsMS40Ny0xLjQ2LTIuMTYtMi4xNiwyMC4zMi0yMC4zMmMtLjE5LS43NS0uNDYtMS40Ni0uNzktMi4xNGwtMjIuNDYsMjIuNDYsMy42MiwzLjYyWk0xMi45MiwxOC42N2wtMS40NiwxLjQ2LDE0LjQsMTQuNCwxLjQ2LTEuNDctNC4zMi00LjMxTDQ2LjM1LDUuNGMtLjM2LS42LS43OC0xLjE2LTEuMjUtMS42OGwtMjMuNTYsMjMuNTYtOC42Mi04LjYxWk00Ny44Nyw5LjU4bC0xOS4xNywxOS4xNywxLjQ3LDEuNDYsMTcuODMtMTcuODN2LTEuMTJjMC0uNTctLjA0LTEuMTQtLjEzLTEuNjhaTTI1LjE2LDIyLjI3bC03LjkyLTcuOTItMS40NywxLjQ3LDcuOTIsNy45MiwxLjQ3LTEuNDdaTTQxLjMyLDM1LjEyYzAsMy40Mi0yLjc4LDYuMi02LjIsNi4ySDEyLjg4Yy0zLjQyLDAtNi4yLTIuNzgtNi4yLTYuMlYxMi44OGMwLTMuNDIsMi43OC02LjIxLDYuMi02LjIxaDIwLjc4di0yLjA3SDEyLjg4Yy00LjU2LDAtOC4yOCwzLjcxLTguMjgsOC4yOHYyMi4yNGMwLDQuNTYsMy43MSw4LjI4LDguMjgsOC4yOGgyMi4yNGM0LjU2LDAsOC4yOC0zLjcxLDguMjgtOC4yOHYtMy41MWgtMi4wN3YzLjUxWiIvPiA8L2c+IDwvZz4gPC9nPiA8L3N2Zz4=")}
+.nf-l-tmdb{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgNzEuNCA1MTIuMDIgMzY5LjEiPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHgyPSI1MTIiIHkxPSIyNTguNiIgeTI9IjI1OC42IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIC0xIDAgNTE0LjYpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojOTBjZWExIi8+PHN0b3Agb2Zmc2V0PSIuNTYiIHN0eWxlPSJzdG9wLWNvbG9yOiMzY2JlYzkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOiMwMGIzZTUiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGQ9Ik0xNDEuMiAyNTZjMC0yNyAyMS44LTQ4LjkgNDguOC00OWguMS0uM2MyNyAwIDQ4LjkgMjEuOSA0OC45IDQ4Ljl2LjFjMCAyNy0yMS45IDQ4LjktNDguOSA0OC45aC4zYy0yNyAwLTQ4LjktMjEuOS00OC45LTQ4LjltMjI4LjctODYuN2g5MWMyNyAwIDQ4LjktMjEuOSA0OC45LTQ4LjlTNDg4IDcxLjUgNDYxIDcxLjRoLTkxLjFjLTI3IDAtNDguOSAyMS45LTQ4LjkgNDguOXYuMWMwIDI3LjEgMjEuOSA0OC45IDQ4LjkgNDguOU01Ny4zIDQ0MC40aDE3Ni44YzI3IDAgNDguOS0yMS45IDQ4LjktNDguOXMtMjEuOC00OC45LTQ4LjgtNDlINTcuM2MtMjcgMC00OC45IDIxLjktNDguOSA0OC45di4xYy4xIDI3IDIxLjkgNDguOSA0OC45IDQ4LjltMjMyLjItMTM1LjVoMTcuM2w0MC40LTk3LjhoLTIzLjFsLTI0LjYgNjQuMmgtLjNMMjc1IDIwN2gtMjQuNnptODkuNyAwaDIxLjZWMjA3aC0yMS42em02MS40IDBoNjlWMjg1aC00Ny40di0xOS45aDQyLjV2LTE5LjloLTQyLjVWMjI3aDQ0Ljl2LTIwaC02Ni40ek0yNy45IDE2OS40aDIxLjZWOTAuNmgyNy45VjcxLjVIMHYxOS4xaDI3Ljl6bTgwIDBoMjEuNnYtNDIuM2g0MS44djQyLjNoMjEuNlY3MS41aC0yMS42VjEwOGgtNDEuOVY3MS41SDEwOHY5Ny45em0xMTQuMSAwaDY5LjJ2LTE5LjloLTQ3Ljd2LTE5LjlIMjg2di0xOS45aC00Mi41VjkxLjRoNDQuOVY3MS41SDIyMnpNMy41IDMwNWgyMS40di03NS4xaC4zTDUwLjEgMzA1aDE2LjNsMjUuNy03NS4xaC4zVjMwNUgxMTR2LTk4SDgxLjVsLTIyLjcgNjMuOWgtLjNMMzYgMjA3SDMuM3ptMzEwIDEzNS41aDM1YzcuMSAwIDE0LjEtMSAyMC45LTMuMiA2LjQtMiAxMi4zLTUuMiAxNy42LTkuMyA1LjEtNC4xIDkuMi05LjMgMTIuMS0xNS4yIDMuMi02LjUgNC44LTEzLjcgNC44LTIxIC4yLTcuOS0xLjQtMTUuNy00LjYtMjIuOC0yLjktNi03LjItMTEuMy0xMi41LTE1LjMtNS42LTQtMTEuOS02LjgtMTguNi04LjQtNy4zLTEuOC0xNC44LTIuOC0yMi4zLTIuOGgtMzIuNHptMjEuNi03OGgxMi43YzQuNCAwIDguNy42IDEyLjkgMS43IDMuOSAxLjEgNy41IDIuOCAxMC43IDUuMiAzLjEgMi4zIDUuNSA1LjMgNy4yIDguOCAxLjkgMy45IDIuOCA4LjIgMi44IDEyLjUuMSA0LjgtLjggOS42LTIuOCAxNC4xLTEuNyAzLjYtNC4yIDYuOC03LjQgOS4yLTMuMyAyLjQtNy4xIDQuMS0xMS4xIDUuMS00LjUgMS05LjIgMS42LTEzLjggMS41SDMzNXptMTAwIDc4aDQwLjFjNC40IDAgOC44LS41IDEzLjEtMS40IDQuMi0uOCA4LjItMi40IDExLjgtNC42IDMuNS0yLjEgNi40LTQuOSA4LjYtOC4zIDIuMy0zLjkgMy41LTguNCAzLjMtMTIuOSAwLTMtLjUtNi0xLjUtOC45LTEtMi43LTIuNC01LjEtNC4zLTcuMnMtNC4yLTMuOC02LjgtNS4xYy0yLjgtMS40LTUuNy0yLjMtOC44LTIuOHYtLjNjNC44LTEuNCA5LTQuMSAxMi4zLTcuOCAzLjItMy45IDQuOC04LjggNC42LTEzLjguMi00LjUtLjktOS0zLjItMTIuOS0yLjEtMy4yLTQuOS01LjgtOC4zLTcuNi0zLjYtMS44LTcuNS0zLjEtMTEuNS0zLjYtNC4yLS42LTguNS0uOS0xMi44LS45aC0zNi41djk4LjF6bTIxLjYtNzkuN2gxNC43YzEuNyAwIDMuNC4yIDUuMS41IDEuNi4zIDMuMi44IDQuNyAxLjYgMS40LjcgMi42IDEuOCAzLjQgMy4xLjkgMS41IDEuNCAzLjMgMS4zIDUgMCAxLjctLjQgMy40LTEuMiA1LS43IDEuNC0xLjggMi41LTMuMSAzLjMtMS4zLjktMi44IDEuNS00LjMgMS44LTEuNi40LTMuMy42LTQuOS42aC0xNS45em0wIDM5LjJINDczYzEuOSAwIDMuOC4xIDUuNy40czMuOC44IDUuNSAxLjUgMy4yIDEuOCA0LjQgMy4yYzEuMiAxLjYgMS44IDMuNSAxLjcgNS41LjEgMS45LS40IDMuNy0xLjMgNS40LS44IDEuNC0yIDIuNy0zLjQgMy42cy0zIDEuNi00LjYgMS45Yy0xLjcuNC0zLjQuNS01LjEuNmgtMTkuNHoiIHN0eWxlPSJmaWxsOnVybCgjYSkiLz48L3N2Zz4=")}
+.nf-l-letterboxd{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMjU2IDBDMTE0LjYgMCAwIDExNC42IDAgMjU2czExNC42IDI1NiAyNTYgMjU2IDI1Ni0xMTQuNiAyNTYtMjU2UzM5Ny40IDAgMjU2IDBtLTYwLjkgMjkzLjljLTYuOS0xMS0xMC45LTI0LTEwLjktMzcuOXM0LTI2LjkgMTAuOS0zNy45QzIwMiAyMjkgMjA2IDI0MiAyMDYgMjU2YzAgMTMuOS00IDI2LjktMTAuOSAzNy45bTEyMS44IDBjLTYuOS0xMS0xMC45LTI0LTEwLjktMzcuOXM0LTI2LjkgMTAuOS0zNy45YzYuOSAxMSAxMC45IDI0IDEwLjkgMzcuOXMtNCAyNi45LTEwLjkgMzcuOSIgc3R5bGU9ImZpbGwtcnVsZTpldmVub2RkO2NsaXAtcnVsZTpldmVub2RkIi8+PHBhdGggZD0iTTMxNi45IDIxOC4xYy0xMi43LTIwLjMtMzUuMi0zMy43LTYwLjktMzMuN3MtNDguMiAxMy41LTYwLjkgMzMuN0MyMDIgMjI5IDIwNiAyNDIgMjA2IDI1NmMwIDEzLjktNCAyNi45LTEwLjkgMzcuOSAxMi43IDIwLjMgMzUuMiAzMy43IDYwLjkgMzMuN3M0OC4yLTEzLjUgNjAuOS0zMy43Yy02LjktMTEtMTAuOS0yNC0xMC45LTM3LjkgMC0xNCA0LTI3IDEwLjktMzcuOSIgc3R5bGU9ImZpbGwtcnVsZTpldmVub2RkO2NsaXAtcnVsZTpldmVub2RkO2ZpbGw6IzAwZTA1NCIvPjxwYXRoIGQ9Ik0zNzcuOCAxODQuM2MtMjUuNyAwLTQ4LjIgMTMuNS02MC45IDMzLjcgNi45IDExIDEwLjkgMjQgMTAuOSAzNy45cy00IDI2LjktMTAuOSAzNy45YzEyLjcgMjAuMyAzNS4yIDMzLjcgNjAuOSAzMy43IDM5LjYgMCA3MS44LTMyLjEgNzEuOC03MS43LS4xLTM5LjQtMzIuMi03MS41LTcxLjgtNzEuNSIgc3R5bGU9ImZpbGwtcnVsZTpldmVub2RkO2NsaXAtcnVsZTpldmVub2RkO2ZpbGw6IzQwYmNmNCIvPjxwYXRoIGQ9Ik0xODQuMiAyNTZjMC0xMy45IDQtMjYuOSAxMC45LTM3LjktMTIuNy0yMC4zLTM1LjItMzMuNy02MC45LTMzLjctMzkuNiAwLTcxLjggMzIuMS03MS44IDcxLjdzMzIuMSA3MS43IDcxLjggNzEuN2MyNS43IDAgNDguMi0xMy41IDYwLjktMzMuNy02LjktMTEuMi0xMC45LTI0LjItMTAuOS0zOC4xIiBzdHlsZT0iZmlsbC1ydWxlOmV2ZW5vZGQ7Y2xpcC1ydWxlOmV2ZW5vZGQ7ZmlsbDojZmY4MDAwIi8+PC9zdmc+")}
+.nf-l-ebert{background-image:url("data:image/png;base64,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")}
+/* Detailseite: alle Bewertungen in einer Zeile; Jellyfins eigener Stern und Tomate wären dann doppelt */
+.nf-scores{display:flex;flex-wrap:wrap;margin:0 0 .4vh;font-size:1.15vw;line-height:2vw;color:#ddd}
+.nf-scores .nf-l{font-size:1.35vw}
+.nf-scores span{margin-right:1.3vw;white-space:nowrap}
+html.nf-det .nf-scored .itemMiscInfo .starRatingContainer,html.nf-det .nf-scored .itemMiscInfo .mediaInfoCriticRating{display:none!important}
+.nf-letters{position:absolute;right:1.4vw;top:31.5vh;width:2.2vw}
+.nf-letter{display:block;width:100%;height:2.45vh;padding:0;border:0;border-radius:.3vw;background:transparent;color:#999;font-family:inherit;font-size:1.7vh;font-weight:600;line-height:2.45vh;text-align:center;cursor:pointer;outline:none}

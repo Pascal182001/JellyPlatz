@@ -1,0 +1,35 @@
+/* Ladebild */
+.splashLogo{background-image:url(logo-klein.png)!important;width:40%!important}
+/* ---- Akzentfarbe Orange (#ff6a1a, aus dem Logo) statt Jellyfin-Blau; gilt für alle Ansichten ---- */
+:root,html[data-theme],html,body{
+--jf-palette-primary-main:#ff6a1a!important;--jf-palette-primary-light:#ff8d4d!important;--jf-palette-primary-dark:#cc4f0a!important;
+--jf-palette-primary-mainChannel:255 106 26!important;--jf-palette-primary-lightChannel:255 141 77!important;--jf-palette-primary-darkChannel:204 79 10!important;
+--jf-palette-secondary-main:#ff6a1a!important;--jf-palette-secondary-light:#ff8d4d!important;--jf-palette-secondary-dark:#cc4f0a!important;
+--jf-palette-secondary-mainChannel:255 106 26!important;--jf-palette-secondary-lightChannel:255 141 77!important;--jf-palette-secondary-darkChannel:204 79 10!important;
+--jf-palette-action-focus:#ff6a1a!important;--jf-palette-action-hover:rgba(255,106,26,.2)!important}
+/* Stellen, an denen Jellyfin das Blau fest eingetragen hat */
+.mdl-slider,.mdl-radio.show-focus .mdl-radio__button:focus+.mdl-radio__circles .mdl-radio__outer-circle,
+.mdl-radio.show-focus .mdl-radio__button:focus+.mdl-radio__circles .mdl-radio__inner-circle{color:#ff6a1a!important}
+.button-accent-flat{color:#ff6a1a!important}
+.mdl-slider::-webkit-slider-thumb{background:#ff6a1a!important}
+.mdl-slider::-moz-range-thumb{background:#ff6a1a!important}
+.mdl-slider-background-lower,.sliderMarker.watched,.mdl-radio__focus-circle,.subtitleFeaturePillow,.lyricsFeaturePillow,.iconOsdProgressInner,
+.playbackProgress>div,.listItemIcon:not(.listItemIcon-transparent),.jstree-default .jstree-wholerow-clicked,.defaultCardBackground3,
+.mdl-switch__input:checked+.mdl-switch__label+.mdl-switch__trackContainer>.mdl-switch__thumb{background:#ff6a1a!important}
+.mdl-switch__input:checked+.mdl-switch__label+.mdl-switch__trackContainer>.mdl-switch__track{background:rgba(255,106,26,.5)!important}
+.mdl-switch__input:checked:focus+.mdl-switch__label+.mdl-switch__trackContainer .mdl-switch__focus-helper{background-color:rgba(255,106,26,.26)!important;box-shadow:0 0 0 1.39em rgba(255,106,26,.26)!important}
+.mdl-spinner__layer-1,.mdl-spinner__layer-2,.mdl-spinner__layer-3,.mdl-spinner__layer-4{border-color:#ff6a1a!important}
+.listItemImageButton:hover{background:rgba(255,106,26,.2)!important;color:#ff6a1a!important}
+progress::-moz-progress-bar{background-color:#ff6a1a}
+progress:not(.recordingProgressBar)::-webkit-progress-value{background-color:#ff6a1a!important}
+.MuiLinearProgress-bar{background-color:#ff6a1a!important}
+.syncPlayIconCircle{filter:hue-rotate(-173deg)}
+.playstatebutton-icon-played{color:#ff6a1a!important}
+
+/* ---- Kopfzeile, Dashboard-Menü: eigenes Logo statt Jellyfin ---- */
+.MuiAppBar-root a[href="#/"]:has(img[src*="icon-transparent"]){font-size:0!important;width:9.5rem;height:2.3rem;min-width:0;padding:0!important;margin-right:.75rem;flex-shrink:0;background:url(logo-klein.png) 0 50%/contain no-repeat!important}
+.MuiAppBar-root a[href="#/"] img[src*="icon-transparent"]{visibility:hidden}
+.MuiDrawer-root a[href="#/"] img[src*="icon-transparent"]{content:url(stern-klein.png)}
+.MuiDrawer-root a[href="#/"]:has(img[src*="icon-transparent"]) .MuiListItemText-primary{font-size:0!important}
+.MuiDrawer-root a[href="#/"]:has(img[src*="icon-transparent"]) .MuiListItemText-primary::after{content:"Jellyplatz";font-size:1rem}
+.pageTitleWithDefaultLogo{background-image:url(logo-klein.png)!important}

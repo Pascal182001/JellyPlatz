@@ -1,0 +1,71 @@
+# JellyPlatz
+
+**Eine Netflix-artige Oberfläche für Jellyfin, für LG-Fernseher und Browser, als Add-on mit eigener Einstellseite.**
+
+JellyPlatz ersetzt Startseite, Favoriten, Bibliotheken und Detailansicht von Jellyfin durch eine schnelle, aufgeräumte Ansicht mit Trailern, Bewertungen und voller Bedienung per Fernbedienung. Suche, Player, Musik und Dashboard bleiben, wie man sie kennt.
+
+> Stand: V 0.5, privates Projekt in Entwicklung. Für **Jellyfin 12.4**.
+
+## Was es kann
+- **Startseite:** Reihen für kürzlich Hinzugefügtes, Vorschläge, Genres und „Weiterschauen“, oben Infos und Trailer zum ausgewählten Titel
+- **Bibliotheken:** alle Titel als Raster mit Sortierung, Genre-Filter, „Nur Ungesehene“ und Buchstaben-Sprung, sanftes Scrollen mit vorgeladenen Covern
+- **Trailer:** laufen von selbst, auf der Detailansicht ohne Unterbrechung weiter
+- **Filmstart am Fernseher:** Nach dem Trailer startet der Film klein in der Detailansicht und geht später in Vollbild über; bei Serien die nächste ungesehene Folge
+- **Bewertungen:** IMDb, Rotten Tomatoes, Metacritic, Trakt, TMDb, Letterboxd und mehr (über einen eigenen, kostenlosen MDBList-Schlüssel)
+- **Logo und Farben** von JellyPlatz in ganz Jellyfin
+
+## Einstellungen
+Im Dashboard links unter **JellyPlatz**. Sie gelten für alle Benutzer: Reihen und Reihenfolge, bis zu 7 Genres, obere Leiste, Cover je Zeile, Trailer je Bereich, Lautstärke, Zeiten, Filmstart, Bewertungsportale und mehr.
+
+<details><summary>Bild der Einstellseite</summary>
+
+![Einstellseite](docs/einstellungen.png)
+
+</details>
+
+## Installieren
+Voraussetzung: Jellyfin 12.4. Eine feste Katalog-Adresse gibt es noch nicht, darum vorerst von Hand:
+1. Add-on bauen (siehe unten).
+2. Im Plugin-Ordner von Jellyfin einen Ordner `JellyPlatz_0.5.0.0` anlegen und `Jellyfin.Plugin.JellyPlatz.dll` hineinlegen.
+3. Jellyfin neu starten, dann Dashboard → JellyPlatz öffnen.
+4. Browser neu laden, am Fernseher die App ganz schließen und neu öffnen.
+
+Wer JellyPlatz vorher als Skript über den JavaScript Injector genutzt hat, schaltet das alte Skript und das alte eigene CSS aus.
+
+**Trailer:** JellyPlatz spielt Trailer, die als Datei beim Film liegen, zum Beispiel `Filmordner/trailers/trailer.mp4`.
+
+**Ausschalten:** Haken bei „JellyPlatz einschalten“ entfernen. Dateien von Jellyfin werden nie verändert.
+
+## Gut zu wissen
+- Startet ein Film von selbst, zählt Jellyfin das als angesehen begonnen. Der Filmstart lässt sich abschalten.
+- Der MDBList-Schlüssel bleibt auf dem Server und ist nur für Admins sichtbar. Werte werden höchstens 7 Tage gespeichert. Jeder nutzt seinen eigenen Schlüssel.
+- Der Filmstart nutzt Jellyfins eingebauten Player von innen. Nach einem Jellyfin-Update kann er ausfallen, dann startet einfach kein Film.
+- Die Oberfläche ist auf Deutsch.
+
+## Bauen
+Braucht das .NET SDK 10 und macOS oder Linux:
+
+```bash
+./bauen.sh /tmp/jellyplatz
+```
+
+Die DLL liegt danach in `/tmp/jellyplatz/fertig`, ZIP und `manifest.json` für einen Plugin-Katalog in `/tmp/jellyplatz/paket`.
+
+## Aufbau
+| Datei | Aufgabe |
+|---|---|
+| `Web/jellyplatz.js`, `Web/jellyplatz.css` | die Oberfläche (ES5-nah, weil LG webOS 5 auf Chromium 68 läuft) |
+| `Web/config.html` | Einstellseite |
+| `Web/farben.css`, Logos | Farben und Logo für ganz Jellyfin |
+| `PluginConfiguration.cs` | Vorgaben, erlaubte Grenzen und was die Oberfläche erfahren darf |
+| `IndexFilter.cs` | setzt alles beim Ausliefern in die Startseite ein |
+| `Ratings.cs` | Bewertungen holen, speichern und auffrischen |
+| `JellyPlatzController.cs` | Adressen des Add-ons |
+
+## Geplant
+- Trailer aus dem Internet in der Detailansicht
+- Sparmodus für ältere Fernseher
+
+## Lizenz und Hinweise
+GPL-3.0, siehe [LICENSE](LICENSE). Data via [MDBList](https://mdblist.com).
+JellyPlatz gehört nicht zum Jellyfin-Projekt. Namen und Logos der Bewertungsportale gehören ihren jeweiligen Inhabern.

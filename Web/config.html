@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head><title>JellyPlatz</title></head>
+<body>
+<div id="JellyPlatzConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-select,emby-checkbox">
+<style>
+#JellyPlatzConfigPage .jp{max-width:58em}
+#JellyPlatzConfigPage .jp-box{margin:0 0 1.6em;padding:1.2em 1.4em .8em;border-radius:.5em;background:rgba(128,128,128,.12)}
+#JellyPlatzConfigPage .jp-box h2{margin:0 0 .8em}
+#JellyPlatzConfigPage .jp-box h3{margin:1.2em 0 .3em}
+#JellyPlatzConfigPage .jp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:0 1.6em}
+#JellyPlatzConfigPage .jp-item{display:flex;align-items:center;min-height:2.9em;padding:0 .5em;border-radius:.3em}
+#JellyPlatzConfigPage .jp-item:nth-child(odd){background:rgba(128,128,128,.1)}
+#JellyPlatzConfigPage .jp-item label{flex:1 1 auto;display:flex;align-items:center;cursor:pointer;margin:0}
+#JellyPlatzConfigPage .jp input[type=checkbox].jp-c{width:1.2em;height:1.2em;margin:0 .8em 0 0;accent-color:#ff6a1a;flex:none}
+#JellyPlatzConfigPage .jp-sw{display:flex;align-items:center;margin:.7em 0;cursor:pointer}
+#JellyPlatzConfigPage .jp-item button{width:2.4em;height:2.2em;margin-left:.3em;border:0;border-radius:.3em;background:rgba(128,128,128,.25);color:inherit;font-size:1em;cursor:pointer}
+#JellyPlatzConfigPage .jp-item button:disabled{opacity:.25;cursor:default}
+#JellyPlatzConfigPage .jp-item.off label{opacity:.6}
+#JellyPlatzConfigPage .jp-scroll{max-height:24em;overflow:auto}
+#JellyPlatzConfigPage table{border-collapse:collapse;width:100%}
+#JellyPlatzConfigPage th,#JellyPlatzConfigPage td{padding:.5em;text-align:center;border-bottom:1px solid rgba(128,128,128,.25)}
+#JellyPlatzConfigPage th:first-child,#JellyPlatzConfigPage td:first-child{text-align:left}
+#JellyPlatzConfigPage td input.jp-c{margin:0!important}
+#JellyPlatzConfigPage .jp-msg{min-height:1.5em;margin:.6em 0;font-weight:600}
+#JellyPlatzConfigPage .jp-msg.bad{color:#ff6b6b}
+#JellyPlatzConfigPage .jp-dim{opacity:.45}
+#JellyPlatzConfigPage input[type=range]{width:100%;accent-color:#ff6a1a}
+</style>
+<div data-role="content"><div class="content-primary"><form class="jp" novalidate>
+  <div class="sectionTitleContainer flex align-items-center"><h1 class="sectionTitle">JellyPlatz</h1></div>
+  <p class="fieldDescription">Die Einstellungen gelten für alle Benutzer. Nach dem Speichern die Seite neu laden, am Fernseher die App ganz schließen und neu öffnen.</p>
+
+  <div class="jp-box"><h2>Allgemein</h2>
+    <label class="jp-sw"><input type="checkbox" class="jp-c" data-k="Enabled">JellyPlatz einschalten</label>
+    <div class="selectContainer"><select is="emby-select" data-k="Target" label="Wo soll JellyPlatz erscheinen?"><option value="both">Fernseher und Browser</option><option value="tv">nur Fernseher</option><option value="browser">nur Browser</option></select></div>
+    <label class="jp-sw jp-dim" title="Kommt später"><input type="checkbox" class="jp-c" disabled>Sparmodus für ältere Fernseher (kommt später)</label>
+  </div>
+
+  <div class="jp-box"><h2>Startseite</h2>
+    <h3>Reihen</h3>
+    <div class="fieldDescription">Haken = wird angezeigt. Mit den Pfeilen änderst du die Reihenfolge.</div>
+    <div class="jp-rows"></div>
+    <h3>Genres</h3>
+    <div class="fieldDescription">Höchstens 7. Sie stehen zusammen an der Stelle der Reihe „Genres“.</div>
+    <div class="jp-genres jp-scroll"></div>
+    <h3>Filme für „Vorschläge“ und „Genres“ kommen aus</h3>
+    <div class="jp-sources"></div>
+    <h3>Vorschläge</h3>
+    <div class="jp-grid">
+      <div class="selectContainer"><select is="emby-select" data-k="SuggestMode" label="Auswahl"><option value="random">zufällig aus allen</option><option value="rating">zufällig, ab einer Jellyfin-Bewertung</option></select></div>
+      <div class="inputContainer jp-min"><input is="emby-input" type="text" inputmode="decimal" data-n="SuggestMin" data-min="0" data-max="10" label="Bewertung ab (0 bis 10)"></div>
+    </div>
+    <div class="jp-grid">
+      <div class="inputContainer"><input is="emby-input" type="text" inputmode="numeric" data-n="PerRow" data-int data-min="10" data-max="100" label="Titel je Reihe (10 bis 100)"></div>
+      <div class="inputContainer"><input is="emby-input" type="text" inputmode="numeric" data-n="ReloadMinutes" data-int data-min="1" data-max="1440" label="Reihen neu laden nach (Minuten)"></div>
+    </div>
+    <h3>Bibliotheken in der oberen Leiste (Fernseher)</h3>
+    <div class="jp-bar"></div>
+  </div>
+
+  <div class="jp-box"><h2>Bibliotheken</h2>
+    <div class="selectContainer"><select is="emby-select" data-k="Sort" label="Standard-Sortierung"><option value="neu">Neu hinzugefügt</option><option value="az">A–Z</option><option value="jahr">Erscheinungsjahr</option><option value="wert">Bewertung</option></select></div>
+    <label class="jp-sw"><input type="checkbox" class="jp-c" data-k="SortFixed">Immer mit der Standard-Sortierung starten (aus: jedes Gerät merkt sich die letzte)</label>
+    <label class="jp-sw"><input type="checkbox" class="jp-c" data-k="UnseenOnly">Zuerst nur Ungesehene zeigen</label>
+    <label class="jp-sw"><input type="checkbox" class="jp-c" data-k="PlayedCheck">Häkchen bei Gesehenem</label>
+    <div class="jp-grid">
+      <div class="inputContainer"><input is="emby-input" type="text" inputmode="numeric" data-n="ColumnsTv" data-int data-min="8" data-max="12" label="Cover je Zeile, Fernseher (8 bis 12)"></div>
+      <div class="inputContainer"><input is="emby-input" type="text" inputmode="numeric" data-n="ColumnsBrowser" data-int data-min="10" data-max="18" label="Cover je Zeile, Browser (10 bis 18)"></div>
+    </div>
+  </div>
+
+  <div class="jp-box"><h2>Trailer</h2>
+    <label class="jp-sw"><input type="checkbox" class="jp-c" data-k="TrailerHome">Auf der Hauptseite und bei den Favoriten</label>
+    <label class="jp-sw"><input type="checkbox" class="jp-c" data-k="TrailerLibrary">In den Bibliotheken</label>
+    <label class="jp-sw"><input type="checkbox" class="jp-c" data-k="TrailerDetail">In der Detailansicht</label>
+    <label class="jp-sw"><input type="checkbox" class="jp-c" data-k="TrailerSound">Mit Ton</label>
+    <div class="inputContainer"><label class="inputLabel">Lautstärke: <b class="jp-vol"></b> %</label><input type="range" min="0" max="100" step="5" data-k="TrailerVolume"></div>
+    <div class="jp-grid">
+      <div class="inputContainer"><input is="emby-input" type="text" inputmode="decimal" data-n="TrailerDelay" data-min="0.25" data-max="60" label="Start nach (Sekunden, ab 0,25)"></div>
+      <div class="inputContainer"><input is="emby-input" type="text" inputmode="decimal" data-n="NextAfterTrailer" data-min="1" data-max="3600" label="Nächster Film nach dem Trailer (Sekunden)"></div>
+      <div class="inputContainer"><input is="emby-input" type="text" inputmode="decimal" data-n="NextWithoutTrailer" data-min="1" data-max="3600" label="Nächster Film ohne Trailer (Sekunden)"></div>
+      <div class="inputContainer"><input is="emby-input" type="text" inputmode="numeric" data-n="IdleMinutes" data-int data-min="1" data-max="1440" label="Stopp ohne Eingabe (Minuten)"></div>
+    </div>
+  </div>
+
+  <div class="jp-box"><h2>Film in der Detailansicht (Fernseher)</h2>
+    <label class="jp-sw"><input type="checkbox" class="jp-c" data-k="Film">Film nach dem Trailer von selbst starten</label>
+    <div class="fieldDescription">Gibt es keinen Trailer oder ist er ausgeschaltet, steht bis zum Start das Bild da. Bei Serien läuft die angefangene oder die nächste ungesehene Folge. Der Film zählt dabei als angesehen begonnen.</div>
+    <div class="jp-grid">
+      <div class="inputContainer"><input is="emby-input" type="text" inputmode="decimal" data-n="FilmDelay" data-min="0" data-max="600" label="Film startet nach (Sekunden)"></div>
+      <div class="inputContainer"><input is="emby-input" type="text" inputmode="decimal" data-n="FilmFullscreen" data-min="1" data-max="3600" label="Vollbild nach (Sekunden)"></div>
+    </div>
+  </div>
+
+  <div class="jp-box"><h2>Bewertungen</h2>
+    <label class="jp-sw"><input type="checkbox" class="jp-c" data-k="Ratings">Bewertungen anzeigen</label>
+    <label class="jp-sw"><input type="checkbox" class="jp-c" data-k="RatingsHome">Unter den Covern der Hauptseite</label>
+    <label class="jp-sw"><input type="checkbox" class="jp-c" data-k="RatingsLibrary">Unter den Covern der Bibliotheken</label>
+    <div class="inputContainer"><input is="emby-input" type="password" autocomplete="new-password" data-k="MdbListKey" label="MDBList-Schlüssel">
+      <div class="fieldDescription">Kostenlos auf <a is="emby-linkbutton" class="button-link" href="https://mdblist.com/preferences/" target="_blank" rel="noopener">mdblist.com</a>. Der Schlüssel bleibt auf dem Server. Ohne Schlüssel erscheinen nur die Werte, die Jellyfin selbst kennt.</div></div>
+    <h3>Welche Portale wo?</h3>
+    <div class="fieldDescription">Unter den Covern sind höchstens 3 möglich.</div>
+    <table><thead><tr><th>Portal</th><th>Unter den Covern</th><th>Oben beim Titel</th><th>Detailansicht</th></tr></thead><tbody class="jp-portals"></tbody></table>
+    <h3>Auffrischen</h3>
+    <div class="jp-grid">
+      <div class="inputContainer"><input is="emby-input" type="text" inputmode="numeric" data-n="RefreshDays" data-int data-min="1" data-max="7" label="Alle … Tage (1 bis 7)"><div class="fieldDescription">MDBList erlaubt höchstens 7 Tage.</div></div>
+      <div><button is="emby-button" type="button" class="raised jp-refresh"><span>Jetzt auffrischen</span></button><div class="jp-status fieldDescription"></div></div>
+    </div>
+    <div class="fieldDescription">Data via <a is="emby-linkbutton" class="button-link" href="https://mdblist.com" target="_blank" rel="noopener">MDBList</a></div>
+  </div>
+
+  <div class="jp-msg" role="status"></div>
+  <button is="emby-button" type="submit" class="raised button-submit block"><span>Speichern</span></button>
+  <button is="emby-button" type="button" class="raised block jp-default"><span>Auf Standard zurücksetzen</span></button>
+</form></div></div>
+<script type="text/javascript">
+(function () {
+  var ID = '5b0f1a86-9d0c-4b1e-8a63-7d1f3c2e9a54', page = document.querySelector('#JellyPlatzConfigPage');
+  var PORTALS = ['IMDb', 'Rotten Tomatoes Kritiker', 'Rotten Tomatoes Zuschauer', 'Metacritic', 'Metacritic Nutzer', 'Trakt', 'TMDb', 'Letterboxd', 'Roger Ebert', 'MyAnimeList'];
+  var WHERE = ['PortalsCover', 'PortalsHero', 'PortalsDetail'];
+  var cfg = null, libs = [], allGenres = [], rows = [], genres = [], poll = null;
+  function $(s) { return page.querySelector(s); }
+  function all(s) { return [].slice.call(page.querySelectorAll(s)); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function say(t, bad) { var m = $('.jp-msg'); m.textContent = t; m.classList.toggle('bad', !!bad); }
+  function box(on, change, label) {
+    var l = el('label'), c = el('input', 'jp-c'); c.type = 'checkbox'; c.checked = on; c.addEventListener('change', function () { change(c.checked); });
+    l.appendChild(c); if (label) l.appendChild(document.createTextNode(label)); return l;
+  }
+  function video(l) { return !l.CollectionType || ['movies', 'tvshows', 'mixed'].indexOf(l.CollectionType) >= 0; }
+
+  // Liste mit Haken und Pfeilen; list = [{ key, label, on }]
+  function sortable(host, list, draw, max, movable) {
+    host.textContent = '';
+    var used = list.filter(function (x) { return x.on; }).length;
+    list.forEach(function (x, i) {
+      var d = el('div', 'jp-item' + (x.on ? '' : ' off')), l = box(x.on, function (v) { x.on = v; draw(x); }, x.label);
+      if (max && used >= max && !x.on) l.querySelector('input').disabled = true;
+      d.appendChild(l);
+      [['↑', -1, 'nach oben'], ['↓', 1, 'nach unten']].forEach(function (a) {
+        var b = el('button', '', a[0]), to = i + a[1]; b.type = 'button'; b.title = a[2]; b.setAttribute('aria-label', x.label + ' ' + a[2]);
+        b.disabled = to < 0 || to >= list.length || (movable && !(movable(x) && movable(list[to])));
+        b.addEventListener('click', function () {
+          list.splice(to, 0, list.splice(i, 1)[0]); draw();
+          var again = host.children[to].querySelectorAll('button')[a[1] < 0 ? 0 : 1]; if (again && !again.disabled) again.focus();
+        });
+        d.appendChild(b);
+      });
+      host.appendChild(d);
+    });
+  }
+  function drawRows() { sortable($('.jp-rows'), rows, drawRows); }
+  function drawGenres(changed) {
+    if (changed) {                                     // neu angehakt: ans Ende der ausgewählten; abgewählt: zurück ins Alphabet
+      var on = genres.filter(function (g) { return g.on && g !== changed; }), off = genres.filter(function (g) { return !g.on; }).sort(function (a, b) { return a.label.localeCompare(b.label); });
+      genres = on.concat(changed.on ? [changed] : [], off);
+    }
+    sortable($('.jp-genres'), genres, drawGenres, 7, function (g) { return g.on; });
+  }
+  function drawChecks(host, items, isOn) {
+    host.textContent = '';
+    items.forEach(function (l) { var d = el('div', 'jp-item'), b = box(isOn(l), function () {}, l.Name); b.querySelector('input').setAttribute('data-id', l.Id); d.appendChild(b); host.appendChild(d); });
+  }
+  function checked(sel, want) { return all(sel + ' input').filter(function (c) { return c.checked === want; }).map(function (c) { return c.getAttribute('data-id'); }); }
+  function limitCover() { var c = all('.jp-portals input[data-w="PortalsCover"]'), n = c.filter(function (x) { return x.checked; }).length; c.forEach(function (x) { x.disabled = n >= 3 && !x.checked; }); }
+  function german(n) { return String(n).replace('.', ','); }
+
+  function fill(c) {
+    cfg = c;
+    all('[data-k]').forEach(function (f) { var v = c[f.getAttribute('data-k')]; if (f.type === 'checkbox') f.checked = !!v; else f.value = v == null ? '' : v; });
+    all('[data-n]').forEach(function (f) { f.value = german(c[f.getAttribute('data-n')]); });
+    $('.jp-vol').textContent = c.TrailerVolume;
+    $('.jp-min').style.display = c.SuggestMode === 'rating' ? '' : 'none';
+    // Reihen: gespeicherte zuerst, sonst die automatische Reihenfolge (wie in der Oberfläche)
+    var vids = libs.filter(video), movies = vids.filter(function (l) { return l.CollectionType === 'movies'; }), rest = vids.filter(function (l) { return l.CollectionType !== 'movies'; });
+    var names = { suggest: 'Vorschläge für dich', genres: 'Genres', resume: 'Weiterschauen' };
+    vids.forEach(function (l) { names['new:' + l.Id] = 'Kürzlich hinzugefügt: ' + l.Name; });
+    var fresh = movies.concat(rest).map(function (l) { return 'new:' + l.Id; }), auto = fresh.slice(0, 2).concat(['suggest', 'genres'], fresh.slice(2), ['resume']);
+    var saved = (c.Rows || []).filter(function (k) { return names[k]; });
+    rows = (saved.length ? saved.map(function (k) { return { key: k, label: names[k], on: true }; }).concat(auto.filter(function (k) { return saved.indexOf(k) < 0; }).map(function (k) { return { key: k, label: names[k], on: false }; }))
+      : auto.map(function (k) { return { key: k, label: names[k], on: true }; }));
+    drawRows();
+    var sel = c.Genres || [];
+    genres = sel.map(function (g) { return { key: g, label: g, on: true }; }).concat(allGenres.filter(function (g) { return sel.indexOf(g) < 0; }).map(function (g) { return { key: g, label: g, on: false }; }));
+    drawGenres();
+    drawChecks($('.jp-sources'), vids, function (l) { return c.SourceLibraries && c.SourceLibraries.length ? c.SourceLibraries.indexOf(l.Id) >= 0 : l.CollectionType === 'movies'; });
+    drawChecks($('.jp-bar'), libs, function (l) { return (c.BarHidden || []).indexOf(l.Id) < 0; });
+    var t = $('.jp-portals'); t.textContent = '';
+    PORTALS.forEach(function (n, i) {
+      var tr = el('tr'); tr.appendChild(el('td', '', n));
+      WHERE.forEach(function (w) { var td = el('td'), x = el('input', 'jp-c'); x.type = 'checkbox'; x.checked = (c[w] || []).indexOf(i) >= 0; x.setAttribute('data-w', w); x.setAttribute('data-i', i); x.setAttribute('aria-label', n + ', ' + w); x.addEventListener('change', limitCover); td.appendChild(x); tr.appendChild(td); });
+      t.appendChild(tr);
+    });
+    limitCover();
+  }
+  // Seite -> Einstellungen; null = Fehler (steht dann in der Meldung)
+  function read() {
+    var c = JSON.parse(JSON.stringify(cfg)), bad = null;
+    all('[data-k]').forEach(function (f) { c[f.getAttribute('data-k')] = f.type === 'checkbox' ? f.checked : f.type === 'range' ? +f.value : f.value.trim(); });
+    all('[data-n]').forEach(function (f) {
+      var s = f.value.trim().replace(',', '.'), v = /^\d+(\.\d*)?$|^\.\d+$/.test(s) ? parseFloat(s) : NaN, min = +f.getAttribute('data-min'), max = +f.getAttribute('data-max'), whole = f.hasAttribute('data-int');
+      if (!(v >= min && v <= max) || (whole && v !== Math.floor(v))) { bad = bad || [f, '„' + f.getAttribute('label') + '“: bitte eine ' + (whole ? 'ganze ' : '') + 'Zahl von ' + german(min) + ' bis ' + german(max) + '.']; return; }
+      c[f.getAttribute('data-n')] = v;
+    });
+    c.Rows = rows.filter(function (r) { return r.on; }).map(function (r) { return r.key; });
+    c.Genres = genres.filter(function (g) { return g.on; }).map(function (g) { return g.key; });
+    c.SourceLibraries = checked('.jp-sources', true); c.BarHidden = checked('.jp-bar', false);
+    WHERE.forEach(function (w) { c[w] = all('.jp-portals input[data-w="' + w + '"]').filter(function (x) { return x.checked; }).map(function (x) { return +x.getAttribute('data-i'); }); });
+    if (!bad && !c.Rows.length) bad = [$('.jp-rows input'), 'Mindestens eine Reihe muss eingeschaltet sein.'];
+    if (!bad && !c.SourceLibraries.length && (c.Rows.indexOf('suggest') >= 0 || c.Rows.indexOf('genres') >= 0) && $('.jp-sources input')) bad = [$('.jp-sources input'), 'Für „Vorschläge“ und „Genres“ bitte mindestens eine Bibliothek auswählen.'];
+    if (bad) { say(bad[1], true); if (bad[0]) bad[0].focus(); return null; }
+    return c;
+  }
+  function save(c, text) {
+    var fresh = c.MdbListKey && c.MdbListKey !== cfg.MdbListKey;      // neuer Schlüssel: gleich holen
+    Dashboard.showLoadingMsg();
+    return ApiClient.updatePluginConfiguration(ID, c).then(function () { return ApiClient.getPluginConfiguration(ID); }).then(function (n) { fill(n); say(text); Dashboard.hideLoadingMsg(); if (fresh) refresh(); else status(); return true; },
+      function () { Dashboard.hideLoadingMsg(); say('Speichern hat nicht geklappt. Bitte noch einmal versuchen.', true); return false; });
+  }
+  function status() {
+    return ApiClient.getJSON(ApiClient.getUrl('JellyPlatz/Ratings/Status')).then(function (s) {
+      var run = s.Running !== undefined ? s.Running : s.running, err = s.Error !== undefined ? s.Error : s.error, last = s.Last !== undefined ? s.Last : s.last, n = s.Count !== undefined ? s.Count : s.count;
+      $('.jp-refresh').disabled = run || !cfg.MdbListKey;
+      $('.jp-status').textContent = run ? 'Wird gerade aufgefrischt …' : !cfg.MdbListKey ? 'Erst einen Schlüssel eintragen und speichern.' : err ? err : last ? 'Zuletzt: ' + new Date(last).toLocaleString() + ', ' + n + ' Titel mit Bewertung' : 'Noch nie geholt.';
+      clearTimeout(poll); if (run) poll = setTimeout(status, 1500);
+      return run;
+    }, function () {});
+  }
+  function load() {
+    Dashboard.showLoadingMsg(); say('');
+    var user = ApiClient.getCurrentUserId();
+    Promise.all([ApiClient.getPluginConfiguration(ID), ApiClient.getUserViews({}, user), ApiClient.getGenres(user, { Recursive: true, IncludeItemTypes: 'Movie,Series', SortBy: 'SortName', EnableTotalRecordCount: false })]).then(function (r) {
+      libs = r[1].Items || []; allGenres = (r[2].Items || []).map(function (g) { return g.Name; });
+      fill(r[0]); status(); Dashboard.hideLoadingMsg();
+    }, function () { Dashboard.hideLoadingMsg(); say('Die Einstellungen konnten nicht geladen werden.', true); });
+  }
+  $('[data-k=TrailerVolume]').addEventListener('input', function () { $('.jp-vol').textContent = this.value; });
+  $('[data-k=SuggestMode]').addEventListener('change', function () { $('.jp-min').style.display = this.value === 'rating' ? '' : 'none'; });
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); var c = read(); if (c) save(c, 'Gespeichert.'); return false; });
+  $('.jp-default').addEventListener('click', function () {
+    Dashboard.confirm('Alle Einstellungen auf Standard zurücksetzen? Der MDBList-Schlüssel bleibt erhalten.', 'JellyPlatz', function (yes) {
+      if (!yes) return;
+      ApiClient.getJSON(ApiClient.getUrl('JellyPlatz/Defaults')).then(function (d) { d.MdbListKey = cfg.MdbListKey; save(d, 'Auf Standard zurückgesetzt.'); });
+    });
+  });
+  function refresh() {
+    var b = $('.jp-refresh'); b.disabled = true;
+    ApiClient.ajax({ type: 'POST', url: ApiClient.getUrl('JellyPlatz/Ratings/Refresh') }).then(function () { $('.jp-status').textContent = 'Wird gestartet …'; clearTimeout(poll); poll = setTimeout(status, 1000); },
+      function () { $('.jp-status').textContent = 'Gerade erst aufgefrischt. Bitte kurz warten.'; b.disabled = false; });
+  }
+  $('.jp-refresh').addEventListener('click', refresh);
+  page.addEventListener('pageshow', load);
+  page.addEventListener('pagehide', function () { clearTimeout(poll); });
+})();
+</script>
+</div>
+</body>
+</html>
