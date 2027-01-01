@@ -1,0 +1,21 @@
+[
+  {
+    "guid": "5b0f1a86-9d0c-4b1e-8a63-7d1f3c2e9a54",
+    "name": "JellyPlatz",
+    "overview": "Netflix-artige Oberfläche für Jellyfin",
+    "owner": "Pascal182001",
+    "category": "General",
+    "description": "Netflix-artige Oberfläche für Fernseher und Browser: Reihen, Trailer, Bewertungen, Filmstart. Einstellungen im Dashboard unter JellyPlatz.",
+    "imageUrl": "https://raw.githubusercontent.com/Pascal182001/JellyPlatz/main/Web/stern-klein.png",
+    "versions": [
+      {
+        "version": "0.5.0.0",
+        "changelog": "Erste Fassung als Add-on mit Einstellseite",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/Pascal182001/JellyPlatz/releases/download/v0.5.0.0/jellyplatz_0.5.0.0.zip",
+        "checksum": "62b7cea341f5659271745150fb545d4d",
+        "timestamp": "2027-01-01T17:57:19Z"
+      }
+    ]
+  }
+]

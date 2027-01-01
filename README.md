@@ -4,7 +4,7 @@
 
 JellyPlatz ersetzt Startseite, Favoriten, Bibliotheken und Detailansicht von Jellyfin durch eine schnelle, aufgeräumte Ansicht mit Trailern, Bewertungen und voller Bedienung per Fernbedienung. Suche, Player, Musik und Dashboard bleiben, wie man sie kennt.
 
-> Stand: V 0.5, privates Projekt in Entwicklung. Für **Jellyfin 12.4**.
+> Stand: V 0.5, in Entwicklung. Für **Jellyfin 12.4**.
 
 ## Was es kann
 - **Startseite:** Reihen für kürzlich Hinzugefügtes, Vorschläge, Genres und „Weiterschauen“, oben Infos und Trailer zum ausgewählten Titel
@@ -24,11 +24,20 @@ Im Dashboard links unter **JellyPlatz**. Sie gelten für alle Benutzer: Reihen u
 </details>
 
 ## Installieren
-Voraussetzung: Jellyfin 12.4. Eine feste Katalog-Adresse gibt es noch nicht, darum vorerst von Hand:
-1. Add-on bauen (siehe unten).
-2. Im Plugin-Ordner von Jellyfin einen Ordner `JellyPlatz_0.5.0.0` anlegen und `Jellyfin.Plugin.JellyPlatz.dll` hineinlegen.
-3. Jellyfin neu starten, dann Dashboard → JellyPlatz öffnen.
+Voraussetzung: Jellyfin 12.4.
+1. Dashboard → **Plugins** → **Repositories** (Katalog-Quellen) öffnen und eine neue Quelle anlegen:
+   - Name: `JellyPlatz`
+   - Adresse:
+     ```
+     https://raw.githubusercontent.com/Pascal182001/JellyPlatz/main/manifest.json
+     ```
+2. Im Plugin-Katalog **JellyPlatz** auswählen und installieren.
+3. Jellyfin neu starten, dann Dashboard → **JellyPlatz** öffnen und einstellen.
 4. Browser neu laden, am Fernseher die App ganz schließen und neu öffnen.
+
+**Updates** findet Jellyfin danach über dieselbe Adresse. Sie werden mit dem nächsten Neustart aktiv.
+
+**Von Hand:** ZIP unter [Releases](https://github.com/Pascal182001/JellyPlatz/releases) laden, in den Ordner `JellyPlatz_<Version>` im Plugin-Ordner von Jellyfin entpacken und Jellyfin neu starten.
 
 Wer JellyPlatz vorher als Skript über den JavaScript Injector genutzt hat, schaltet das alte Skript und das alte eigene CSS aus.
 
