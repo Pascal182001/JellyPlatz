@@ -9,6 +9,14 @@
     "imageUrl": "https://raw.githubusercontent.com/Pascal182001/JellyPlatz/main/Web/stern-klein.png",
     "versions": [
       {
+        "version": "0.5.1.0",
+        "changelog": "Im Dashboard oben links steht neben der Jellyfin-Version jetzt auch die Version von JellyPlatz",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/Pascal182001/JellyPlatz/releases/download/v0.5.1.0/jellyplatz_0.5.1.0.zip",
+        "checksum": "e50136f5e6eb33cd44c28dbd605f6f2d",
+        "timestamp": "2027-01-02T09:58:57Z"
+      },
+      {
         "version": "0.5.0.0",
         "changelog": "Erste Fassung als Add-on mit Einstellseite",
         "targetAbi": "12.4.0.0",

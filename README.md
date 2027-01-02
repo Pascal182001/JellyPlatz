@@ -107,7 +107,6 @@ Die DLL liegt danach in `/tmp/jellyplatz/fertig`, ZIP und `manifest.json` für e
 ## Geplant
 - Trailer aus dem Internet in der Detailansicht anstatt lokal 
 - Sparmodus für ältere Fernseher
-- Versionierung soll so aussehen: 12.4 | 0.5
 - Browser Hovern deaktivieren, man muss einmal anklicken. falls bei LG möglich, auch machen. 
 - Bearbeiten -> 3 Pünktchen über alle Cover setzen. 
 - Reihenfolge der Bibliotheken am oberen Rand einstellen. 

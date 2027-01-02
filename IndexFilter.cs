@@ -17,6 +17,12 @@ public class IndexFilter(ILogger<IndexFilter> logger) : IStartupFilter
     /// <summary>Kennung des Inhalts: neue Fassung = neue Adresse, sonst bliebe Altes im Zwischenspeicher.</summary>
     public static string Stamp { get; } = Convert.ToHexString(SHA256.HashData([.. Plugin.Resource("jellyplatz.js")!, .. Plugin.Resource("jellyplatz.css")!, .. Plugin.Resource("farben.css")!]))[..12].ToLowerInvariant();
 
+    /// <summary>Hängt im Dashboard-Menü oben links die eigene Version an die von Jellyfin: „12.4 | 0.5“. Nur Aussehen, darum unempfindlich gegen Neuzeichnen.</summary>
+    private static string VersionStyle { get; } = MakeVersionStyle(typeof(IndexFilter).Assembly.GetName().Version!);
+
+    private static string MakeVersionStyle(Version v) =>
+        $"<style>a[href=\"#/\"] .MuiListItemText-secondary::after{{content:\" | {v.ToString(v.Build > 0 ? 3 : 2)}\"}}</style>";
+
     public Action<IApplicationBuilder> Configure(Action<IApplicationBuilder> next) => app =>
     {
         app.Use(Handle);
@@ -62,7 +68,7 @@ public class IndexFilter(ILogger<IndexFilter> logger) : IStartupFilter
             if (head > 0 && body > head)
             {
                 // Farben und Ladelogo in den Kopf (gelten sofort), das Aussehen ans Ende, damit es nach Jellyfins eigenem kommt
-                html = html[..head] + $"<link rel=\"stylesheet\" href=\"../JellyPlatz/farben.css?v={Stamp}\">" + html[head..body]
+                html = html[..head] + $"<link rel=\"stylesheet\" href=\"../JellyPlatz/farben.css?v={Stamp}\">" + VersionStyle + html[head..body]
                     + $"<link rel=\"stylesheet\" href=\"../JellyPlatz/jellyplatz.css?v={Stamp}\">"
                     + $"<script>window.JellyPlatzConfig={JsonSerializer.Serialize(config.Public(), Json)}</script>"
                     + $"<script defer src=\"../JellyPlatz/jellyplatz.js?v={Stamp}\"></script>" + html[body..];
